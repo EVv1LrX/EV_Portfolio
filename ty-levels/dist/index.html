@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汤艺玮 · 关卡设计作品集</title>
+<meta name="description" content="汤艺玮，湖南师范大学环境设计专业，2028 届关卡策划。查看 UE5 个人项目《滚出实验室》的跑图视频、交互平面图和关卡设计书，以及警察局、森之神殿的关卡拆解。">
+<meta name="theme-color" content="#101216">
+<meta property="og:title" content="汤艺玮 · 关卡设计作品集">
+<meta property="og:description" content="UE5 箱庭解谜《滚出实验室》与个人关卡拆解">
+<meta property="og:image" content="https://tangyiwei.drybramble16.chatgpt.site/assets/hero.png">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+<script src="image-viewer.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4m0 11-6.8-4"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M4 2.5h10l6 6v13H4z M14 3v6h6M8 13h8M8 17h6"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12M16 6v12"/></symbol>
+<symbol id="resume" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5l11 7L8 19Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16M15 5v16"/></symbol>
+<symbol id="path" viewBox="0 0 24 24"><path d="M7 6h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h9"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h4l4-9 4 16 3-7h5"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#home" class="brand" aria-label="汤艺玮 首页"><img src="mark.svg" width="33" height="33" alt="">TANG YIWEI</a>
+<nav id="navigation" aria-label="主导航">
+<a href="#home" aria-current="location">首页</a><a href="#work">关卡作品</a><a href="#layout">工具开发</a><a href="#studies">关卡拆解</a><a href="#about">关于我</a>
+</nav>
+<a class="contact" href="#contact"><svg><use href="#mail"/></svg>联系我</a>
+<button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="展开导航"><i></i><i></i></button>
+</div></header>
+<main>
+<section id="home" class="hero">
+<button class="view-image scene" type="button" data-original="assets/hero.png" aria-haspopup="dialog" aria-label="放大查看露天大厅的 UE5 白盒原图"><img src="assets/hero.webp" width="1373" height="734" alt="UE5 白盒实机画面，角色站在研究所的圆柱电梯前" fetchpriority="high">
+<video id="courtyard" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture>
+<source src="assets/courtyard.webm" type="video/webm"><source src="assets/courtyard.mp4" type="video/mp4">
+</video></button>
+<div class="wrap heroInner">
+<div class="intro">
+<div class="eyebrow">LEVEL DESIGN PORTFOLIO</div>
+<h1>汤艺玮<span></span></h1>
+<div class="role"><strong>关卡策划</strong><span>2028 届 · 随时到岗</span></div>
+<p>我学环境设计，做过 3D 场景美术。<br>现在用 UE5 白盒推敲视线和动线。</p>
+<div class="actions"><a class="btn primary" href="#work"><svg><use href="#grid"/></svg>查看作品</a>
+<a class="btn" href="https://www.bilibili.com/video/BV1rvmmz6Eue/" target="_blank" rel="noopener noreferrer"><svg><use href="#play"/></svg>跑图视频</a></div>
+</div>
+<div class="heroFoot">
+<a class="scroll" href="#floor-plans"><svg><use href="#map"/></svg>交互平面图</a>
+<div class="credit"><span>滚出实验室 · UE5 白盒实机</span>
+<button type="button" id="motion" aria-controls="courtyard" aria-label="播放背景视频" hidden><svg aria-hidden="true"><use href="#resume"/></svg></button>
+<button type="button" id="still" aria-haspopup="dialog" aria-label="查看露天大厅原图" title="查看原图"><svg><use href="#frame"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+<section id="work" class="block wrap">
+<div class="eyebrow">FEATURED PROJECT</div>
+<div class="heading"><h2>滚出实验室 <small lang="en">Roll Outta the Lab</small></h2>
+<div class="project-links">
+<a class="doc" href="https://www.bilibili.com/video/BV1rvmmz6Eue/" target="_blank" rel="noopener noreferrer"><svg><use href="#play"/></svg>跑图视频</a>
+<a class="doc" href="https://www.kdocs.cn/l/cumdrMrGNq5u" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>关卡设计书</a>
+</div></div>
+<div class="meta">个人项目 <b>/</b> Unreal Engine 5 <b>/</b> 箱庭潜行解谜 <b>/</b> 2026.11 – 12</div>
+<div class="brief"><div><h3>怎样让玩家绕了一圈，还认得回去的路？</h3>
+<p>清洁机器人 B-7 要逃出研究所。常态下，它可以搬运电池。变成球后，它能钻进通风管、穿过门缝。我让两种形态走不同的路，再用同一座电梯、同一扇门把路线接起来。</p></div>
+<div class="duties"><h3>个人职责</h3><p>我独立完成关卡设计、UE5 白盒搭建和设计书，用 AI 辅助实现机关蓝图、绘制平面图和推演路线。</p></div></div>
+<div class="project-index" aria-label="项目图纸与分析" role="group">
+<a href="#floor-plans"><svg><use href="#map"/></svg>楼层平面图 <strong>4 层</strong></a>
+<a href="#route"><svg><use href="#path"/></svg>玩家动线 <strong>42 步</strong></a>
+<a href="#pacing"><svg><use href="#pulse"/></svg>压力曲线 <strong>6 章</strong></a>
+</div>
+<div class="shots" id="guidance">
+<figure><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看回收站走廊尽头的网格门和破墙" data-original="assets/hall.png"><img loading="lazy" decoding="async" width="900" height="675" src="assets/hall.webp" alt="回收站走廊尽头的网格门和破墙"></button><figcaption><h3>先看见，再到达</h3>在第一个大厅，玩家隔着网格门就能看见宝箱。从另一侧拿到宝箱后，打开网格门，回到熟悉的大厅。</figcaption></figure>
+<figure><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看露天大厅内的橙色圆柱电梯和配电间入口" data-original="assets/elevator.png"><img loading="lazy" decoding="async" width="900" height="579" src="assets/elevator.webp" alt="露天大厅内的橙色圆柱电梯和配电间入口"></button><figcaption><h3>用电梯指路</h3>露天大厅的橙色电梯需要两块电池。玩家手上只有一块，绕进配电间拿到另一块，再从单向门回到电梯前。</figcaption></figure>
+<figure><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看停电后，手电筒照亮墙面，门后露出绿色出口标识" data-original="assets/light.png"><img loading="lazy" decoding="async" width="425" height="381" src="assets/light.webp" alt="停电后，手电筒照亮墙面，门后露出绿色出口标识"></button><figcaption><h3>让出口回到起点</h3>第一章透过破墙看见的绿色出口，到第五章才打开。停电改变了大厅的光线，应急灯把玩家引回最早遇见的门。</figcaption></figure>
+</div>
+<div class="drawings" id="floor-plans">
+<h3>楼层平面图</h3>
+<p>回收站和停机坪在同一栋楼。玩家进入另一栋楼逐层向上探索，临近直升机时脚下的地板坍塌，回程从这里开始。</p>
+<div class="plan-slot">
+<iframe class="plan-viewer" title="滚出实验室 · 一至四层交互式平面图" src="rol.html" loading="lazy" allowfullscreen></iframe>
+</div>
+</div>
+<div class="diagrams">
+<figure id="route"><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看玩家动线图，按房间和楼层排列的 42 步主线" data-original="assets/route.png"><img loading="lazy" decoding="async" width="3478" height="2588" src="assets/route.webp" alt="玩家动线图，按房间和楼层排列的 42 步主线"></button><figcaption><h3>42 步主线，8 条捷径，6 条可选支路</h3>球形态不能跳跃，我用斜坡和向上送风的风扇连接不同高度的平台。玩家折返时可以借这些捷径穿过熟悉的房间，少走一段来时的路。</figcaption></figure>
+<figure id="pacing"><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看六章主线压力节奏图，第 33 和 36 步达到峰值" data-original="assets/pacing.png"><img loading="lazy" decoding="async" width="2590" height="1048" src="assets/pacing.webp" alt="六章主线压力节奏图，第 33 和 36 步达到峰值"></button><figcaption><h3>六章的压力变化</h3>按设计预估，地板坍塌和返回管道前的遭遇战是两次压力峰值，均为 9 分（满分 10 分）。最后一章转到明亮的露天区域，让玩家放松下来。</figcaption></figure>
+</div>
+</section>
+<section id="layout" class="block wrap">
+<div class="eyebrow">VIBE CODING</div>
+<div class="heading">
+<h2>Layout 工作台</h2>
+<a class="doc" href="#floor-plans"><svg><use href="#frame"/></svg>查看四层交互预览</a>
+</div>
+<div class="meta">基于「关卡简图工坊」的本地定制 <b>/</b> Codex <b>/</b> 2026.12</div>
+<p class="lead">《滚出实验室》的四层平面图里有 310 个组件。画图时，我经常要切换楼层核对楼梯落点，或在长列表里找一处标注。我把这些操作拆成具体步骤，和 Codex 一起改工作台，再用同一份 ROL 工程逐项验证。</p>
+<div class="workbench">
+<figure>
+<button type="button" class="view-image" aria-haspopup="dialog" aria-label="放大查看一层旋转楼梯的上行入口"><img loading="lazy" src="assets/rol-stair-up.jpg" alt="ROL 一层平面图，L1-06 内的旋转楼梯被选中，右侧属性显示从 0 米上行至 3.2 米" width="1707" height="912"></button>
+<figcaption><h3>一层 · 选中上行楼梯</h3>在一层的 L1-06 选中旋转楼梯，右侧能看到它从 0 米通往 3.2 米。楼梯两端共用一个组件，移动入口时，二层的落点也会跟着移动。</figcaption>
+</figure>
+<figure>
+<button type="button" class="view-image" aria-haspopup="dialog" aria-label="放大查看二层旋转楼梯的下行落点"><img loading="lazy" src="assets/rol-stair-down.jpg" alt="ROL 二层平面图，同一位置的楼梯显示下行，一层的房间轮廓作为浅色参考" width="1707" height="912"></button>
+<figcaption><h3>二层 · 对照下行落点</h3>切到二层时，画布位置和缩放比例保持不变，楼梯方向变为下行。打开楼层参考，一层的轮廓就会淡显在下方，方便核对楼梯接上了哪条走廊。</figcaption>
+</figure>
+<figure>
+<button type="button" class="view-image" aria-haspopup="dialog" aria-label="放大查看用 F 定位 H2-01 标注"><img loading="lazy" src="assets/rol-focus.jpg" alt="二层画布选中 H2-01，左侧列表高亮文字141，右侧显示相同的文字内容" width="1707" height="912"></button>
+<figcaption><h3>用 F 在画布和列表之间定位</h3>在画布上按 F，视野会聚焦到选区。选中 H2-01，把鼠标移到左侧列表再按 F，列表就会滚到对应的「文字141」，不用逐条查找。</figcaption>
+</figure>
+<figure>
+<button type="button" class="view-image" aria-haspopup="dialog" aria-label="放大查看奖励房的宝箱标记排列"><img loading="lazy" src="assets/rol-align.jpg" alt="L4-01 奖励房的四枚宝箱标记已水平等距排列，右键菜单展开排列对齐选项" width="1707" height="912"></button>
+<figcaption><h3>在右键菜单里对齐宝箱</h3>第一版的对齐弹窗会挡住图纸，我把选项移进了右键菜单。框选奖励房底排的四个宝箱标记，对齐底边，再选「水平等距」，就能在原位检查间距。</figcaption>
+</figure>
+</div>
+<div class="verification"><h3>哪些东西应该跨层显示？</h3><p>关闭楼层参考后，楼梯的上下端仍要出现在各自的楼层。图例里的标记则只共享模板，比如把电池拖到一层，二层不应多出一枚电池。这两条规则都写进了回归测试。</p></div>
+</section>
+<section id="studies" class="block"><div class="wrap">
+<div class="eyebrow">LEVEL BREAKDOWNS</div>
+<h2>关卡拆解</h2>
+<div class="studies">
+<article><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看《生化危机 2》重制版警察局大厅" data-original="assets/rpd.jpg"><img loading="lazy" decoding="async" width="960" height="540" src="assets/rpd.webp" alt="《生化危机 2》重制版警察局大厅"></button><div class="meta">生化危机 2 重制版</div><h3>警察局的早期探索</h3>
+<p>从警局外的街道到西翼暗房，我记录了 12 个场景的压力变化。玩家先去东翼救援，折回大厅后再去西翼。两次从同一个大厅出发，玩家逐渐学会用它判断方位。</p>
+<a class="doc" href="https://www.kdocs.cn/l/cvcN7S6bAAXj" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>阅读拆解原文</a></article>
+<article><button class="view-image" type="button" aria-haspopup="dialog" aria-label="放大查看《塞尔达传说：时之笛》森之神殿的四盏火焰" data-original="assets/forest.jpg"><img loading="lazy" decoding="async" width="960" height="540" src="assets/forest.webp" alt="《塞尔达传说：时之笛》森之神殿的四盏火焰"></button><div class="meta">塞尔达传说：时之笛</div><h3>森之神殿的两种回头路</h3>
+<p>哪些回程值得保留？玩家学会推箱登楼后，再来时可以搭梯直达。拿到弓后却要亲自折返红色走廊，改变走廊的朝向，才能发现熟悉的房间还通向另一条路。</p>
+<a class="doc" href="https://www.kdocs.cn/l/cdqfcCUNusm3" target="_blank" rel="noopener noreferrer"><svg><use href="#file"/></svg>阅读拆解原文</a></article>
+</div>
+</div></section>
+<section id="about" class="block wrap bio">
+<div><div class="eyebrow">ABOUT ME</div><h2>关于我</h2>
+<p>我在湖南师范大学美术学院读环境设计，预计 2028 年 6 月毕业。做展陈设计时，我要安排参观者先看见什么、在哪儿停留。现在，我把同样的问题带进了游戏关卡。</p>
+<div class="tools">Unreal Engine 5　 /　 Unity　 /　 Maya　 /　 Blender</div>
+<div class="methods">
+<a href="#guidance"><svg><use href="#frame"/></svg><div><h3>视线引导</h3><p>搭白盒、调灯光，跑到转角前看目标能否被发现。</p></div></a>
+<a href="#route"><svg><use href="#path"/></svg><div><h3>动线与节奏</h3><p>用动线图检查折返距离，对照压力曲线安排喘息点。</p></div></a>
+<a href="#layout"><svg><use href="#grid"/></svg><div><h3>工具开发</h3><p>把画图中反复遇到的问题做成工作台里的快捷操作。</p></div></a>
+</div></div>
+<div class="history">
+<div class="eyebrow">WORK EXPERIENCE</div><h2>工作经历</h2>
+<div><time>2026.04 — 2026.11</time><h3>武汉天空盒产学研信息咨询有限公司</h3><p>3D 场景助教。参与编写从建模到材质的制作规范，将高频报错整理成问题库，按制作环节统计出错率，找出教学中容易遗漏的步骤。</p></div>
+<div><time>2026.01 — 2026.03</time><h3>武汉微派网络科技有限公司</h3><p>3D 场景实习生。独立制作出海 SLG 手游的主城建筑模块，与策划和地编一起在 Unity 中验证效果、调整资产，支持版本测试。</p></div>
+<div><time>2025.10 — 2026.01</time><h3>长沙泓游网络科技有限公司</h3><p>3D 场景实习生。依据概念原画和设计文档制作场景，在 Unity 和虚幻引擎中搭建场景、测试灯光，并根据客户反馈调整。</p></div>
+</div>
+</section>
+</main>
+<footer id="contact"><div class="wrap contact-body">
+<div class="eyebrow">CONTACT</div>
+<h2>聊聊关卡设计</h2>
+<p>寻找关卡策划实习机会 · 全国 · 随时到岗</p>
+<div class="contact-row"><a class="email" href="mailto:2052317158@qq.com">2052317158@qq.com</a>
+<button type="button" class="doc" data-copy><svg><use href="#copy"/></svg>复制邮箱</button></div>
+<div class="actions"><a class="btn primary" href="mailto:2052317158@qq.com"><svg><use href="#mail"/></svg>发邮件</a>
+<button type="button" class="btn" data-share><svg><use href="#share"/></svg>分享作品集</button></div>
+</div><div class="wrap base"><span>© 2026 汤艺玮</span><a href="#home">回到顶部</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="image-viewer" aria-label="作品原图">
+  <div class="image-stage"><img alt=""></div>
+  <button type="button" data-action="close" aria-label="关闭原图" title="关闭 (Esc)" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="image-controls">
+    <button type="button" data-action="previous" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <span class="image-count" aria-live="polite"></span>
+    <button type="button" data-action="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" data-action="zoom-out" aria-label="缩小原图"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output aria-label="缩放比例"></output>
+    <button type="button" data-action="zoom-in" aria-label="放大原图"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" data-action="fit" aria-label="适应窗口" title="适应窗口 (0)"><svg><use href="#frame"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
