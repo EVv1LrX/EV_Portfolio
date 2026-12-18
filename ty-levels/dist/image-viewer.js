@@ -1,5 +1,6 @@
 (() => {
-  const gallery = [...document.querySelectorAll('button.view-image')]
+  const triggers = [...document.querySelectorAll('button.view-image')]
+  let gallery = []
   const viewer = document.getElementById('image-viewer')
   const stage = viewer.querySelector('.image-stage')
   const image = stage.querySelector('img')
@@ -18,7 +19,7 @@
     url.searchParams.set('retry', '1')
     return url.href
   }
-  for (const trigger of gallery) {
+  for (const trigger of triggers) {
     const preview = trigger.querySelector('img')
     const retry = () => {
       preview.onerror = null
@@ -68,10 +69,13 @@
     counter.textContent = (index + 1) + ' / ' + gallery.length
     percent.value = '加载中'
     image.alt = preview.alt
-    if (trigger.dataset.original && preview.naturalWidth) {
+    const original = trigger.dataset.original
+    const compact = window.innerWidth <= 900 || matchMedia('(pointer:coarse)').matches
+    const useOriginal = original && !(compact && trigger.closest('#route'))
+    if (useOriginal && preview.naturalWidth) {
       stage.style.backgroundImage = 'url("' + preview.src + '")'
     }
-    image.src = trigger.dataset.original || preview.src
+    image.src = useOriginal ? original : preview.src
     if (!viewer.open) viewer.showModal()
   }
   image.onload = () => {
@@ -144,7 +148,14 @@
     if (e.target === viewer || (e.target === stage && blank)) viewer.close()
   }
 
-  gallery.forEach((trigger, i) => { trigger.onclick = () => show(i) })
+  // A reader flipping through prop studies should stay in that collection.
+  for (const trigger of triggers) {
+    trigger.onclick = () => {
+      const group = trigger.closest('.sheets, section')
+      gallery = triggers.filter(item => item.closest('.sheets, section') === group)
+      show(gallery.indexOf(trigger))
+    }
+  }
   button('close').onclick = () => viewer.close()
   button('previous').onclick = () => show(index - 1)
   button('next').onclick = () => show(index + 1)
